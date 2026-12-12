@@ -278,8 +278,6 @@ function floatHeart(x){
   $("#hearts").appendChild(h);
   setTimeout(()=>h.remove(),12500);
 }
-setInterval(floatHeart,700);
-for(let i=0;i<8;i++) setTimeout(floatHeart,i*150);
 
 /* Взрыв сердечек */
 function burst(n=40){
@@ -364,7 +362,7 @@ function dodge(){
 ["mouseenter","touchstart","click"].forEach(ev=>no.addEventListener(ev,e=>{e.preventDefault();dodge();},{passive:false}));
 $("#yes").onclick=()=>{
   $("#ask").style.display="none";$("#final").classList.add("show");
-  burst(70);for(let i=0;i<20;i++) setTimeout(()=>floatHeart(),i*80);
+  burst(70);
 };
 $("#again").onclick=()=>burst(80);
 </script>
